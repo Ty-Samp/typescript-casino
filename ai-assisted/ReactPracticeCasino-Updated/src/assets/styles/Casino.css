@@ -1,0 +1,221 @@
+:root {
+  --ink: #101820;
+  --gold: #f1ce7a;
+  --cream: #fcf8eb;
+  --edge: #ffffff42;
+  --panel: #082f28;
+  --win: #80efb5;
+  --loss: #ffaaa4;
+}
+body {
+  background: radial-gradient(ellipse at 50% 32%, #10644d, #06372e 65%, #04241e) fixed;
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+h1, h2 { font: inherit; margin: 0; }
+button {
+  color: var(--cream);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: .65rem 1rem;
+  font-weight: 650;
+  min-height: 44px;
+  transition: filter .15s, border-color .15s;
+}
+button:hover:enabled { border-color: var(--gold); filter: brightness(1.2); }
+button:active:enabled { transform: translateY(1px); }
+button:disabled { opacity: .55; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.primary, .buttonDiv button:first-child, .actionButton:first-child, .wager button:last-child {
+  background: linear-gradient(#ffe3a0, #e2b65c);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+.game-screen, .lobby { min-height: 100vh; min-height: 100svh; text-align: center; }
+.lobby, .blackjack, .poker, .leftInnerPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.lobby { padding: 32px 14px; }
+.suits { color: var(--gold); font: 2rem Georgia,serif; letter-spacing: .3em; }
+.lobby h1 { font: bold clamp(2.2rem,6vw,5rem) Georgia,serif; }
+.lobby strong { color: var(--gold); margin-left: .4em; }
+.lobby h2, .handLabel, .poker > h1, .balance small {
+  text-transform: uppercase;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: var(--gold);
+}
+.games { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; width: min(100%, 900px); }
+.games button {
+  background: linear-gradient(155deg,#163731,#0d1f23);
+  border-color: #d7b66e88;
+  padding: 24px 4px;
+  box-shadow: 0 12px 20px #0002;
+}
+.games span { display: block; color: var(--gold); font: 4rem/1.35 Georgia,serif; }
+
+/* Shared betting bar */
+.game-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-areas: "back title bet balance";
+  align-items: center;
+  gap: 12px;
+  background: var(--ink);
+  border-bottom: 2px solid #c49950;
+  padding: 16px clamp(12px,3vw,60px);
+}
+.back { grid-area: back; color: var(--gold); background: transparent; }
+.game-bar h1 { grid-area: title; font: bold 1.6rem Georgia,serif; text-align: left; }
+.balance { grid-area: balance; position: relative; font-size: 1.2rem; font-weight: bold; min-width: 110px; }
+.balance small { display: block; font-size: .68rem; }
+.balance output {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 1;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--ink);
+}
+.wager, .wager label, .cards, .buttonDiv, .actionButtonDiv, .diceContainer, .placeBetDiv, .rouletteActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.wager { grid-area: bet; }
+.wager label { color: var(--gold); font-weight: bold; }
+.wager input { width: 6rem; min-height: 44px; border: 0; border-radius: 8px; padding: 6px; }
+.wager button { padding: 6px 10px; background-color: #233643; }
+
+/* Cards and round actions */
+.blackjack, .poker, .roulette, .craps { margin: auto; padding: clamp(18px,4vh,54px) 12px; }
+.blackjack, .poker { min-height: 64vh; }
+.cards { flex-wrap: wrap; }
+.total { margin-bottom: 8px; }
+.playing-card, .dice {
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 9px;
+  box-shadow: 0 4px 8px #001a;
+  width: clamp(56px, 10vw, 90px);
+  aspect-ratio: 5/7;
+  font: bold clamp(22px, 4vw, 34px) Georgia,serif;
+}
+.playing-card:empty, .covered {
+  background: repeating-linear-gradient(45deg,#172c40 0 4px,#284661 4px 6px);
+  border: 4px solid var(--cream);
+  color: white;
+}
+.buttonDiv button, .actionButton, .primary { min-width: min(36vw,165px); padding: 12px 8px; }
+.gameStatusDiv { font: bold 1.8rem Georgia,serif; padding-bottom: 18px; }
+.won { color: var(--win); }
+.lost { color: var(--loss); }
+.neutral { color: var(--gold); }
+
+/* Roulette */
+.roulette {
+  display: grid;
+  grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+  align-items: center;
+  gap: clamp(16px, 2vw, 36px);
+  max-width: 1580px;
+}
+.wheelContainer {
+  width: min(100%, 500px);
+  margin: auto;
+  position: relative;
+  container-type: inline-size;
+  filter: drop-shadow(0 12px 12px #001d1880);
+}
+.wheelContainer svg { width: 100%; display: block; }
+.wheelResult {
+  position: absolute;
+  inset: 31%;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--panel);
+  box-shadow: inset 0 0 4cqw #0007;
+  color: white;
+  line-height: 1.1;
+}
+.wheelResult span {
+  font-size: 3.8cqw;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: #fff1cc;
+}
+.wheelResult strong { font-size: 16cqw; }
+@media (max-width: 1000px) {
+  .roulette { grid-template-columns: minmax(0, 1fr); }
+  .wheelContainer { width: min(75vw, 300px); }
+}
+.rouletteGrid, .rouletteBetButtonDiv { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 5px; }
+.rouletteBetButtonDiv { grid-template-columns: repeat(4,minmax(0,1fr)); margin: 12px 0 24px; }
+.rouletteGrid button, .rouletteBetButton {
+  min-height: clamp(54px,7vw,82px);
+  padding: 2px;
+  font-size: clamp(16px,2vw,22px);
+  overflow-wrap: anywhere;
+}
+.red, .rouletteBetButton:nth-child(2) { background: #a7283c; }
+.black, .rouletteBetButton:nth-child(3) { background: var(--ink); }
+.rouletteGrid span + span, .rouletteBetButton span, .craps span:not(:first-child), .button span {
+  display: block;
+  font-size: .8rem;
+  color: var(--gold);
+}
+button[aria-pressed=true], button:has(span:not(:first-child):not(:empty):not([hidden])), .rouletteBetButton:has(span), .button:has(span) {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.rouletteActions { flex-wrap: wrap; }
+
+/* Craps */
+.craps { display: grid; grid-template-columns: 1fr 1.6fr 1.35fr; gap: 16px; max-width: 1320px; }
+.leftPanel, .middlePanel, .rightPanelDiv { display: grid; gap: 10px; }
+.dice { aspect-ratio: 1; }
+.lineBet, .placeBetButton { min-height: 84px; font-size: clamp(16px,1.6vw,24px); }
+.placeBetButton { flex: 1; align-self: stretch; padding: 8px 2px; }
+.lineBet { color: var(--cream); }
+.popupMessage { font-weight: bold; color: var(--gold); }
+
+@media (max-width: 1120px) {
+  .game-bar { grid-template-columns: auto 1fr auto; grid-template-areas: "back title balance" "bet bet bet"; }
+  .game-bar h1 { text-align: center; }
+}
+@media (max-width: 800px) {
+  .games { grid-template-columns: repeat(2,1fr); max-width: 480px; }
+  .rouletteGrid { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .craps { grid-template-columns: 1fr 1fr; }
+  .leftPanel { grid-column: 1/-1; }
+  .leftInnerPanel { flex-direction: row; flex-wrap: wrap; }
+  .dice { width: 48px; }
+}
+@media (max-width: 600px) {
+  .game-bar { padding: 10px; gap: 8px; }
+  .game-bar h1 { font-size: 1.08rem; }
+  .back, .wager button { font-size: .85rem; padding: 4px 2px; }
+  .back { padding-inline: 6px; }
+  .balance { min-width: 0; font-size: 1rem; }
+  .wager { display: grid; grid-template-columns: repeat(5,1fr); gap: 5px; }
+  .wager label { grid-column: 1/-1; }
+  .wager input { width: 70%; }
+  .craps { grid-template-columns: 1fr; }
+  .lineBet, .placeBetButton { min-height: 52px; }
+  .rouletteGrid, .rouletteBetButtonDiv { gap: 3px; }
+  .rouletteGrid span + span { font-size: .68rem; }
+  .rouletteResetButton { padding-inline: 8px; }
+}
